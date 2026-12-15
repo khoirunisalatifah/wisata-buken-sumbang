@@ -317,7 +317,7 @@ body {
 .visual-image {
     position: absolute;
     inset: 0;
-    background-image: url('/images/kolam-di-alam-desa.jpg');
+    background-image: url('/images/gambar-login.jpg');
     background-size: cover;
     background-position: center;
     transition: transform 0.5s;

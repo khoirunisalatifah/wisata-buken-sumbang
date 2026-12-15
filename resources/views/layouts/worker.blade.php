@@ -18,12 +18,17 @@
         <aside class="worker-sidebar">
 
             <div class="sidebar-brand">
-                <div class="brand-icon">WB</div>
-                <div>
-                    <strong>Wisata Buken</strong>
-                    <span>ALAM • AIR • ISTIRAHAT</span>
-                </div>
-            </div>
+    <img
+        src="{{ asset('images/logo-buken.jpg') }}"
+        alt="Logo Wisata Buken"
+        style="width: 44px; height: 44px; max-width: 44px; object-fit: contain; flex-shrink: 0; display: block;"
+    >
+
+    <div>
+        <strong>Wisata Buken</strong>
+        <span>ALAM • AIR • ISTIRAHAT</span>
+    </div>
+</div>
 
             <div class="sidebar-menu">
                 <span class="menu-heading">RUANG PEKERJA</span>
@@ -34,7 +39,7 @@
                     Dashboard
                 </a>
 
-                <a href="{{ route('pekerja.jadwal.index') }}"
+                <a href="{{ route('pekerja.jadwal.semua') }}"
                    class="sidebar-link {{ request()->routeIs('pekerja.jadwal.*') ? 'active' : '' }}">
                     <span class="menu-icon">▦</span>
                     Jadwal Kerja
