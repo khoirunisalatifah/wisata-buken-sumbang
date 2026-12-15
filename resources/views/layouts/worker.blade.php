@@ -7,7 +7,7 @@
     <title>@yield('title', 'Ruang Pekerja') · Wisata Buken</title>
     <link rel="stylesheet" href="{{ asset('css/worker-dashboard.css') }}">
     <link rel="stylesheet" href="{{ asset('css/detail-jadwal.css') }}">
-    @stack('styles')
+   @stack('css')
 </head>
 
 <body>

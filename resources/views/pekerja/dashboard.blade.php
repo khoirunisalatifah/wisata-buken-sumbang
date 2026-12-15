@@ -211,9 +211,9 @@
             <p>Lihat jadwal kerja yang sudah dibuat oleh admin.</p>
         </div>
 
-        <a href="{{ route('pekerja.jadwal.index') }}" class="view-all-button">
-            Lihat Semua Jadwal <span>→</span>
-        </a>
+        <a href="{{ route('pekerja.jadwal.semua') }}">
+    Lihat Semua Jadwal
+</a>
     </div>
 
     <div class="schedule-card">
