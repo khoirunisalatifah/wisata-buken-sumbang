@@ -4,12 +4,20 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Reservasi extends Model
 {
+    public const STATUS_MENUNGGU = 'Menunggu Pembayaran';
     public const STATUS_DIKONFIRMASI = 'Dikonfirmasi';
     public const STATUS_SELESAI = 'Selesai';
     public const STATUS_DIBATALKAN = 'Dibatalkan';
+
+    public const PEMBAYARAN_MENUNGGU = 'Menunggu Pembayaran';
+    public const PEMBAYARAN_LUNAS = 'Lunas';
+
+    public const METODE_QRIS = 'QRIS';
+    public const METODE_TUNAI = 'Tunai';
 
     protected $table = 'reservasis';
 
@@ -25,6 +33,9 @@ class Reservasi extends Model
         'harga_per_malam',
         'total_harga',
         'status',
+        'status_pembayaran',
+        'metode_pembayaran',
+        'dibayar_pada',
         'avatar_path',
     ];
 
@@ -33,6 +44,7 @@ class Reservasi extends Model
         return [
             'tanggal_reservasi' => 'date',
             'tanggal_checkout' => 'date',
+            'dibayar_pada' => 'datetime',
             'jumlah_tamu' => 'integer',
             'harga_per_malam' => 'integer',
             'total_harga' => 'integer',
@@ -40,13 +52,29 @@ class Reservasi extends Model
     }
 
     /**
-     * Filter reservasi berdasarkan nama tamu dan status.
+     * Buat kode reservasi unik otomatis, mis. "BKN-20261209-4F8A".
+     */
+    public static function generateUniqueCode(): string
+    {
+        do {
+            $kode = 'BKN-' . now()->format('Ymd') . '-' . Str::upper(Str::random(4));
+        } while (self::where('kode_reservasi', $kode)->exists());
+
+        return $kode;
+    }
+
+    /**
+     * Filter reservasi berdasarkan kode reservasi / nama tamu dan status.
      */
     public function scopeFilter(Builder $query, ?string $search, ?string $status): Builder
     {
         return $query
             ->when(filled($search), function (Builder $builder) use ($search) {
-                $builder->where('nama_tamu', 'like', '%' . trim($search) . '%');
+                $term = '%' . trim($search) . '%';
+                $builder->where(function (Builder $sub) use ($term) {
+                    $sub->where('nama_tamu', 'like', $term)
+                        ->orWhere('kode_reservasi', 'like', $term);
+                });
             })
             ->when(filled($status) && $status !== 'Semua status', function (Builder $builder) use ($status) {
                 $builder->where('status', $status);
@@ -67,6 +95,11 @@ class Reservasi extends Model
     public function getStatusBadgeAttribute(): array
     {
         return match ($this->status) {
+            self::STATUS_MENUNGGU => [
+                'bg' => 'bg-[#fff3e7]',
+                'dot' => 'bg-[#a8662e]',
+                'text' => 'text-[#a8662e]',
+            ],
             self::STATUS_SELESAI => [
                 'bg' => 'bg-[#ebf5ee]',
                 'dot' => 'bg-[#286343]',
@@ -83,5 +116,10 @@ class Reservasi extends Model
                 'text' => 'text-[#0e9aa7]',
             ],
         };
+    }
+
+    public function getSudahLunasAttribute(): bool
+    {
+        return $this->status_pembayaran === self::PEMBAYARAN_LUNAS;
     }
 }
