@@ -7,8 +7,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ReservasiController as AdminReservasiController;
 use App\Http\Controllers\Pengunjung\ReservasiController as PengunjungReservasiController;
 
-Route::get('/', function () {
-    return redirect()->route('pengunjung.reservasi.tiket');
+Route::get('/beranda', function () {
+    return view('pengunjung.beranda');
 })->name('beranda');
 // Akhir Reservasi
 
@@ -16,7 +16,7 @@ Route::get('/', function () {
     $user = auth()->user();
 
     if (! $user) {
-        return redirect()->route('login');
+        return view('pengunjung.beranda');
     }
 
     return redirect()->route(

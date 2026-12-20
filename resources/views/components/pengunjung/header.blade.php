@@ -11,10 +11,10 @@
         </a>
 
         <nav class="hidden md:flex items-center gap-8 text-[14px] leading-5" aria-label="Navigasi Pengunjung">
-            <a href="{{ route('home') }}" class="text-[#4b5563] transition hover:text-[#286343]">Beranda</a>
-            <a href="{{ route('facilities.index') }}" class="text-[#4b5563] transition hover:text-[#286343]">Fasilitas</a>
-            <a href="{{ route('pengunjung.reservasi.tiket') }}" class="font-bold text-[#286343]">Reservasi</a>
-            <a href="{{ route('about') }}" class="text-[#4b5563] transition hover:text-[#286343]">Tentang Kami</a>
+            <a href="{{ route('beranda') }}" class="text-[#4b5563] transition hover:text-[#286343]">Beranda</a>
+            <a href="{{ route('pengunjung.reservasi.tiket') }}" class="transition {{ request()->routeIs('pengunjung.reservasi.tiket') || request()->routeIs('pengunjung.reservasi.index') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Tiket Kolam</a>
+            <a href="{{ route('pengunjung.reservasi.homestay') }}" class="transition {{ request()->routeIs('pengunjung.reservasi.homestay') ? 'font-bold text-[#286343]' : 'text-[#4b5563] hover:text-[#286343]' }}">Homestay</a>
+            <a href="{{ route('login') }}" class="text-[#4b5563] transition hover:text-[#286343]">Masuk</a>
         </nav>
 
         <div class="flex items-center gap-3">
