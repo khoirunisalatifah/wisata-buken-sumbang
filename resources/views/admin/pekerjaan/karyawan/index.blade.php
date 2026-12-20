@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.admin-pekerjaan')
 
 @section('title', 'Data Karyawan')
 
